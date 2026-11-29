@@ -27,13 +27,14 @@
 		9A4CC8232F23685200D9A73A /* astcenc_pick_best_endpoint_format.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9A4CC6792F235D5200D9A73A /* astcenc_pick_best_endpoint_format.cpp */; };
 		9A4CC8252F23685200D9A73A /* astcenc_partition_tables.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9A4CC6772F235D5200D9A73A /* astcenc_partition_tables.cpp */; };
 		9A4CC8262F23685200D9A73A /* astcenc_percentile_tables.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9A4CC6782F235D5200D9A73A /* astcenc_percentile_tables.cpp */; };
-		9A4CC8272F23685200D9A73A /* wuffs-v0.3.c in Sources */ = {isa = PBXBuildFile; fileRef = 9A4CC6882F235D5200D9A73A /* wuffs-v0.3.c */; };
 		9A4CC8282F23685200D9A73A /* astcenc_compute_variance.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9A4CC66D2F235D5200D9A73A /* astcenc_compute_variance.cpp */; };
 		9A4CC8292F23685200D9A73A /* astcenc_mathlib_softfloat.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9A4CC6762F235D5200D9A73A /* astcenc_mathlib_softfloat.cpp */; };
 		9A4CC82A2F23685200D9A73A /* astcenc_compress_symbolic.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9A4CC66C2F235D5200D9A73A /* astcenc_compress_symbolic.cpp */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		9A0E9D08300D24D5000CDF00 /* _____debug_astcenc-neon.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "_____debug_astcenc-neon.xcconfig"; sourceTree = "<group>"; };
+		9A0E9D09300D24D5000CDF00 /* _____release_astcenc-neon.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "_____release_astcenc-neon.xcconfig"; sourceTree = "<group>"; };
 		9A4CC6682F235D5200D9A73A /* astcenc_averages_and_directions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = astcenc_averages_and_directions.cpp; sourceTree = "<group>"; };
 		9A4CC6692F235D5200D9A73A /* astcenc_block_sizes.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = astcenc_block_sizes.cpp; sourceTree = "<group>"; };
 		9A4CC66A2F235D5200D9A73A /* astcenc_color_quantize.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = astcenc_color_quantize.cpp; sourceTree = "<group>"; };
@@ -57,7 +58,6 @@
 		9A4CC67C2F235D5200D9A73A /* astcenc_symbolic_physical.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = astcenc_symbolic_physical.cpp; sourceTree = "<group>"; };
 		9A4CC67D2F235D5200D9A73A /* astcenc_weight_align.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = astcenc_weight_align.cpp; sourceTree = "<group>"; };
 		9A4CC67E2F235D5200D9A73A /* astcenc_weight_quant_xfer_tables.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = astcenc_weight_quant_xfer_tables.cpp; sourceTree = "<group>"; };
-		9A4CC6882F235D5200D9A73A /* wuffs-v0.3.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "wuffs-v0.3.c"; sourceTree = "<group>"; };
 		9A7E53102F235001000C3860 /* libastcenc-neon.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = "libastcenc-neon.dylib"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -98,7 +98,6 @@
 				9A4CC67C2F235D5200D9A73A /* astcenc_symbolic_physical.cpp */,
 				9A4CC67D2F235D5200D9A73A /* astcenc_weight_align.cpp */,
 				9A4CC67E2F235D5200D9A73A /* astcenc_weight_quant_xfer_tables.cpp */,
-				9A4CC6882F235D5200D9A73A /* wuffs-v0.3.c */,
 			);
 			name = Source;
 			path = "KTX-Software/external/astc-encoder/Source";
@@ -109,6 +108,8 @@
 			children = (
 				9A4CC6672F235D0B00D9A73A /* Source */,
 				9A7E53112F235001000C3860 /* Products */,
+				9A0E9D08300D24D5000CDF00 /* _____debug_astcenc-neon.xcconfig */,
+				9A0E9D09300D24D5000CDF00 /* _____release_astcenc-neon.xcconfig */,
 			);
 			sourceTree = "<group>";
 		};
@@ -210,7 +211,6 @@
 				9A4CC8232F23685200D9A73A /* astcenc_pick_best_endpoint_format.cpp in Sources */,
 				9A4CC8252F23685200D9A73A /* astcenc_partition_tables.cpp in Sources */,
 				9A4CC8262F23685200D9A73A /* astcenc_percentile_tables.cpp in Sources */,
-				9A4CC8272F23685200D9A73A /* wuffs-v0.3.c in Sources */,
 				9A4CC8282F23685200D9A73A /* astcenc_compute_variance.cpp in Sources */,
 				9A4CC8292F23685200D9A73A /* astcenc_mathlib_softfloat.cpp in Sources */,
 				9A4CC82A2F23685200D9A73A /* astcenc_compress_symbolic.cpp in Sources */,
@@ -222,6 +222,7 @@
 /* Begin XCBuildConfiguration section */
 		9A7E53122F235001000C3860 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9A0E9D08300D24D5000CDF00 /* _____debug_astcenc-neon.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -287,7 +288,10 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				LD_RUNPATH_SEARCH_PATHS = "@executable_path @loader_path";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path",
+					"@loader_path",
+				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(WorkspaceDir)/../operating_system/storage-$(PLATFORM_MODIFIER)/$(CONFIGURATION)/library",
@@ -325,6 +329,7 @@
 		};
 		9A7E53132F235001000C3860 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9A0E9D09300D24D5000CDF00 /* _____release_astcenc-neon.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -388,7 +393,10 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				LD_RUNPATH_SEARCH_PATHS = "@executable_path @loader_path";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path",
+					"@loader_path",
+				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(WorkspaceDir)/../operating_system/storage-$(PLATFORM_MODIFIER)/$(CONFIGURATION)/library",
