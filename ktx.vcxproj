@@ -80,4 +80,5 @@ exit /b 1</NMakeBuildCommandLine>
     <ClInclude Include="KTX-Software\include\ktx.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(MSBuildThisFileDirectory)..\..\..\operating_system\operating_system-windows\PortStorage.targets" />
 </Project>
