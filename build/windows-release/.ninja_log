@@ -1,0 +1,24 @@
+# ninja log v6
+696	829	8185712583086421	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-install	12d3c4f4141907f2
+552	696	8185712580371170	install/bin/ktx.dll	b216bce093e7ecbc
+552	696	8185712580371170	C:/Users/camilo/code/main/port/graphics3d/ktx/build/windows-release/install/bin/ktx.dll	b216bce093e7ecbc
+906	994	8185712584745755	CMakeFiles/ktx_build-complete	56de582a38de860a
+552	696	8185712580371170	C:/Users/camilo/code/main/port/graphics3d/ktx/build/windows-release/install/lib/ktx.lib	b216bce093e7ecbc
+906	994	8185712584745755	C:/Users/camilo/code/main/port/graphics3d/ktx/build/windows-release/CMakeFiles/ktx_build-complete	56de582a38de860a
+906	994	8185712584745755	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-done	56de582a38de860a
+839	906	8185712583246268	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-stage_outputs	5240f96694a6a853
+2	552	8185712580326200	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-configure	b56b0427b5687999
+5	71	8185710171747242	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-mkdir	1ffffaea4a483021
+171	236	8185710173467260	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-update	471cae9ec8161e32
+236	301	8185710174093904	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-patch	db881a286e5f7000
+2	203	8185712605183216	build.ninja	b17ff521e8b9d434
+829	890	8185712583146263	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-stage_headers	dc5ac1277b81ec78
+71	171	8185710172843905	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-download	1bebbefe65251701
+2	203	8185712605123368	C:/Users/camilo/code/main/port/graphics3d/ktx/build/windows-release/cmake_install.cmake	b17ff521e8b9d434
+552	696	8185712580371170	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-build	b216bce093e7ecbc
+552	696	8185712580371170	install/lib/ktx.lib	b216bce093e7ecbc
+3	59	8185712605967304	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-stage_headers	dc5ac1277b81ec78
+13	74	8185712606067076	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-stage_outputs	5240f96694a6a853
+74	170	8185712607591935	CMakeFiles/ktx_build-complete	56de582a38de860a
+74	170	8185712607591935	C:/Users/camilo/code/operating_system/external_build/.build/ktx/msvc/x64/Release/formula/src/ktx_build-stamp/ktx_build-done	56de582a38de860a
+74	170	8185712607591935	C:/Users/camilo/code/main/port/graphics3d/ktx/build/windows-release/CMakeFiles/ktx_build-complete	56de582a38de860a
