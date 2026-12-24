@@ -3,8 +3,8 @@ project(ktx_external LANGUAGES C CXX)
 include(ExternalProject)
 include(ProcessorCount)
 
-if(NOT WIN32 OR CMAKE_CONFIGURATION_TYPES)
-    message(FATAL_ERROR "Use Windows with a single-configuration generator (Ninja) and separate Debug/Release directories")
+if((NOT WIN32 AND NOT CMAKE_SYSTEM_NAME STREQUAL "Linux") OR CMAKE_CONFIGURATION_TYPES)
+    message(FATAL_ERROR "Use Windows or Linux with a single-configuration generator (Ninja) and separate Debug/Release directories")
 endif()
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "ktx configuration" FORCE)
@@ -24,6 +24,8 @@ if(__REACTOS__)
         message(FATAL_ERROR "The XP toolchain must use MSVCRT, not UCRT")
     endif()
     set(profile xp)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    set(profile linux)
 else()
     if(NOT MSVC AND NOT MINGW)
         message(FATAL_ERROR "Supported Windows compilers: MSVC and MinGW")
@@ -41,7 +43,6 @@ set(KTX_VERSION "4.4.2" CACHE STRING "Pinned ktx release")
 set(KTX_SHA256 "" CACHE STRING "SHA256 for a custom release")
 set(KTX_URL "" CACHE STRING "Optional archive URL or local file")
 set(KTX_SOURCE_DIR "" CACHE PATH "Optional existing unmodified sources")
-set(KTX_INSTALL_DIR "${CMAKE_CURRENT_BINARY_DIR}/install" CACHE PATH "Installed ktx SDK")
 
 ProcessorCount(default_jobs)
 if(NOT default_jobs)
@@ -55,8 +56,6 @@ if(NOT KTX_JOBS MATCHES "^[1-9][0-9]*$")
     message(FATAL_ERROR "KTX_JOBS must be positive")
 endif()
 
-get_filename_component(KTX_INSTALL_DIR "${KTX_INSTALL_DIR}" ABSOLUTE)
-
 set(hash_4.4.2 9412cb45045a503005acd47d98f9e8b47154634a50b4df21e17a1dfa8971d323)
 if(KTX_SHA256)
     set(archive_hash "${KTX_SHA256}")
@@ -67,7 +66,7 @@ if(NOT archive_hash AND NOT KTX_SOURCE_DIR)
     message(FATAL_ERROR "Supply KTX_SHA256 for unlisted releases")
 endif()
 
-if(CMAKE_CXX_COMPILER_ARCHITECTURE_ID STREQUAL "ARM64")
+if(CMAKE_CXX_COMPILER_ARCHITECTURE_ID STREQUAL "ARM64" OR CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
     set(target_arch arm64)
 elseif(CMAKE_SIZEOF_VOID_P EQUAL 8)
     set(target_arch x64)
@@ -75,10 +74,17 @@ else()
     set(target_arch Win32)
 endif()
 
-if(MSVC)
-    set(toolchain_name msvc)
+if(WIN32)
+    if(MSVC)
+        set(toolchain_name msvc)
+    else()
+        set(toolchain_name mingw)
+    endif()
 else()
-    set(toolchain_name mingw)
+    string(TOLOWER "${CMAKE_CXX_COMPILER_ID}" toolchain_name)
+    if(NOT toolchain_name)
+        set(toolchain_name linux)
+    endif()
 endif()
 
 get_filename_component(default_external_root
@@ -86,19 +92,28 @@ get_filename_component(default_external_root
 set(EXTERNAL_BUILD_ROOT "${default_external_root}" CACHE PATH "Shared external_build root")
 get_filename_component(EXTERNAL_BUILD_ROOT "${EXTERNAL_BUILD_ROOT}" ABSOLUTE)
 
+set(KTX_INSTALL_DIR
+    "${EXTERNAL_BUILD_ROOT}/_prefix/graphics3d/ktx/${toolchain_name}/${target_arch}/${CMAKE_BUILD_TYPE}"
+    CACHE PATH "Installed ktx SDK")
+get_filename_component(KTX_INSTALL_DIR "${KTX_INSTALL_DIR}" ABSOLUTE)
+
 set(build_root "${EXTERNAL_BUILD_ROOT}/.build/ktx/${toolchain_name}/${target_arch}/${CMAKE_BUILD_TYPE}/formula")
 if(DEFINED EXTERNAL_BUILD_HEADER_STORAGE_ROOT)
     set(storage_root "${EXTERNAL_BUILD_HEADER_STORAGE_ROOT}")
-else()
+elseif(WIN32)
     get_filename_component(storage_root
         "${CMAKE_CURRENT_SOURCE_DIR}/../../../../operating_system/storage-windows" ABSOLUTE)
+else()
+    get_filename_component(storage_root
+        "${CMAKE_CURRENT_SOURCE_DIR}/../../../../operating_system/storage-linux" ABSOLUTE)
 endif()
 
 set(settings "${CMAKE_CURRENT_BINARY_DIR}/ktx-settings.cmake")
 set(settings_content "# Generated ktx settings\n")
 foreach(name IN ITEMS CMAKE_C_COMPILER CMAKE_CXX_COMPILER CMAKE_RC_COMPILER CMAKE_MAKE_PROGRAM
         CMAKE_SIZEOF_VOID_P CMAKE_CXX_COMPILER_ARCHITECTURE_ID CMAKE_BUILD_TYPE
-        MSVC MINGW __REACTOS__ KTX_VERSION KTX_INSTALL_DIR KTX_JOBS KTX_BASH_EXECUTABLE)
+        WIN32 MSVC MINGW __REACTOS__ KTX_VERSION KTX_INSTALL_DIR KTX_JOBS KTX_BASH_EXECUTABLE
+        BUILD_BINARY_OUTPUT)
     string(APPEND settings_content "set(${name} [==[${${name}}]==])\n")
 endforeach()
 file(CONFIGURE OUTPUT "${settings}" CONTENT "${settings_content}" @ONLY)
@@ -125,19 +140,28 @@ else()
 endif()
 
 file(MAKE_DIRECTORY "${KTX_INSTALL_DIR}/include")
-if(MSVC)
-    set(implib "${KTX_INSTALL_DIR}/lib/ktx.lib")
-else()
-    set(implib "${KTX_INSTALL_DIR}/lib/libktx.dll.a")
-endif()
-set(dll "${KTX_INSTALL_DIR}/bin/ktx.dll")
-
 add_library(ktx SHARED IMPORTED GLOBAL)
-set_target_properties(ktx PROPERTIES
-    IMPORTED_IMPLIB "${implib}"
-    IMPORTED_LOCATION "${dll}"
-    INTERFACE_INCLUDE_DIRECTORIES "${KTX_INSTALL_DIR}/include"
-    IMPORTED_NO_SYSTEM TRUE)
+if(WIN32)
+    if(MSVC)
+        set(implib "${KTX_INSTALL_DIR}/lib/ktx.lib")
+    else()
+        set(implib "${KTX_INSTALL_DIR}/lib/libktx.dll.a")
+    endif()
+    set(dll "${KTX_INSTALL_DIR}/bin/ktx.dll")
+    set_target_properties(ktx PROPERTIES
+        IMPORTED_IMPLIB "${implib}"
+        IMPORTED_LOCATION "${dll}"
+        INTERFACE_INCLUDE_DIRECTORIES "${KTX_INSTALL_DIR}/include"
+        IMPORTED_NO_SYSTEM TRUE)
+    set(ktx_byproducts "${implib}" "${dll}")
+else()
+    set(lib_so "${KTX_INSTALL_DIR}/lib/libktx.so")
+    set_target_properties(ktx PROPERTIES
+        IMPORTED_LOCATION "${lib_so}"
+        INTERFACE_INCLUDE_DIRECTORIES "${KTX_INSTALL_DIR}/include"
+        IMPORTED_NO_SYSTEM TRUE)
+    set(ktx_byproducts "${lib_so}")
+endif()
 add_library(ktx::ktx ALIAS ktx)
 add_library(KTX::ktx ALIAS ktx)
 
@@ -153,24 +177,26 @@ ExternalProject_Add(ktx_build ${source_arguments}
     INSTALL_COMMAND "${CMAKE_COMMAND}" "-DSETTINGS_FILE=${settings}"
         "-DBINARY_DIR=<BINARY_DIR>" -DPHASE=install
         -P "${CMAKE_CURRENT_SOURCE_DIR}/configure.cmake"
-    BUILD_BYPRODUCTS "${implib}" "${dll}"
+    BUILD_BYPRODUCTS ${ktx_byproducts}
     LOG_DOWNLOAD ON LOG_CONFIGURE ON LOG_BUILD ON LOG_INSTALL ON LOG_OUTPUT_ON_FAILURE ON)
 
 ExternalProject_Add_StepDependencies(ktx_build configure "${settings}"
     "${CMAKE_CURRENT_SOURCE_DIR}/configure.cmake")
 
-include("${CMAKE_CURRENT_SOURCE_DIR}/stage-headers.cmake")
-external_build_stage_headers(ktx_build "${KTX_INSTALL_DIR}")
+if(WIN32)
+    include("${CMAKE_CURRENT_SOURCE_DIR}/stage-headers.cmake")
+    external_build_stage_headers(ktx_build "${KTX_INSTALL_DIR}")
 
-ExternalProject_Add_Step(ktx_build stage_outputs
-    COMMAND "${CMAKE_COMMAND}"
-        "-DSDK_DIR=${KTX_INSTALL_DIR}"
-        "-DSTORAGE_PROFILE_DIR=${storage_root}/${target_arch}/${CMAKE_BUILD_TYPE}"
-        "-DMSVC=${MSVC}"
-        -P "${CMAKE_CURRENT_SOURCE_DIR}/stage-outputs.cmake"
-    DEPENDEES install
-    ALWAYS TRUE
-    COMMENT "Staging ktx outputs into ${storage_root}/${target_arch}/${CMAKE_BUILD_TYPE}")
+    ExternalProject_Add_Step(ktx_build stage_outputs
+        COMMAND "${CMAKE_COMMAND}"
+            "-DSDK_DIR=${KTX_INSTALL_DIR}"
+            "-DSTORAGE_PROFILE_DIR=${storage_root}/${target_arch}/${CMAKE_BUILD_TYPE}"
+            "-DMSVC=${MSVC}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/stage-outputs.cmake"
+        DEPENDEES install
+        ALWAYS TRUE
+        COMMENT "Staging ktx outputs into ${storage_root}/${target_arch}/${CMAKE_BUILD_TYPE}")
+endif()
 
 add_dependencies(ktx ktx_build)
 message(STATUS "ktx ${KTX_VERSION}: ${profile}, ${target_arch}, ${CMAKE_BUILD_TYPE}, install=${KTX_INSTALL_DIR}")
